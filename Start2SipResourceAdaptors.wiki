@@ -8,7 +8,7 @@ When more then 1 network interface is connected to your server and you want to
 
 Here's a recipe on how to do this.
 
-For every resource adaptor, you need to drop a deployable unit in the deploy directory of the Jboss application server
+For a resource adaptor, you need to drop a deployable unit in the deploy directory of the Jboss application server
 (`$JBOSS_HOME/server/<servertype>/deploy/<anyDU>.jar`)
 
 By default, the jar's contents is something like:
@@ -38,55 +38,34 @@ The file `deploy-config.xml` for the default reads something like:
 }}}
 
 == Deploying a second adaptor ==
-For deployment of a second RA "*`SipSecondRA`*" with address "*`second.address.net`*" the following deployable unit jar
-(`sip11-second-ra.jar`) should be created:
-{{{
-- META-INF
-  - deployable-unit.xml
-  - deploy-config.xml
-- jars
-  - sip11-ra.jar
-}}}
+For deployment of a second RA "*`SipSecondRA`*" with address "*`second.address.net`*" the following changes should be made within the jar:
 
-with `deployable-unit.xml`:
-{{{
-<deployable-unit>
-	<jar>jars/sip11-ra.jar</jar>
-</deployable-unit>
-}}}
-
-and `deploy-config.xml`:
+For `deploy-config.xml` add an `ra-entity` definition:
 {{{
 <deploy-config>
-    <ra-entity
+  <ra-entity
+        resource-adaptor-id="ResourceAdaptorID[name=JainSipSecondResourceAdaptor,
+        vendor=net.java.slee.sip,version=1.2]" entity-name="SipRA">
+    <properties>
+      <property name="javax.sip.IP_ADDRESS" type="java.lang.String"
+                value="first.address.net" />
+    </properties>
+    <ra-link name="SipRA" />
+  </ra-entity>
+
+  <ra-entity
         resource-adaptor-id="ResourceAdaptorID[name=JainSipSecondResourceAdaptor,
         vendor=net.java.slee.sip,version=1.2]" entity-name="SipSecondRA">
-        <ra-link name="SipSecondRA" />
-    </ra-entity>
+    <properties>
+      <property name="javax.sip.IP_ADDRESS" type="java.lang.String"
+                value="second.address.net" />
+    </properties>
+    <ra-link name="SipSecondRA" />
+  </ra-entity>
 </deploy-config>
 }}}
 
-whereby `sip11-ra.jar` has a modified `resource-adator-jar.xml` that reads something like:
-{{{
-<resource-adaptor-jar>
-    <resource-adaptor id="jain-sip_1.1_RA">
-        <description>JAIN SIP Resource Adaptor</description>
-
-        <resource-adaptor-name>JainSipSecondResourceAdaptor</resource-adaptor-name>
-        <resource-adaptor-vendor>net.java.slee.sip</resource-adaptor-vendor>
-        <resource-adaptor-version>1.2</resource-adaptor-version>
-
-        ...
-
-        <config-property>
-            <description>IP address to attach to</description>
-            <config-property-name>javax.sip.IP_ADDRESS</config-property-name>
-            <config-property-type>java.lang.String</config-property-type>
-            <config-property-value>second.address.net</config-property-value>
-        </config-property>
-
-        ...
-}}}
+From `resource-adaptor-jar.xml` (in `sip11-ra.jar`) remove the property that sets the IP address.
 
 == Using the second adaptor ==
 Within an `sbb`, you can now use the second resource adaptor by binding to it within the `sbb-jar.xml`:
