@@ -1,0 +1,15 @@
+#summary One-sentence summary of this page.
+#labels ss7,jsleera,map,tcap,cap,isup
+
+= Introduction =
+
+This wiki gives brief of which version of SS7 SLEE RA's are using/depending on which version of jSS7 stack
+
+
+== Branch ==
+
+|| JSLEE SS7 RA Branch || jSS7 Stack Branch ||
+|| [http://code.google.com/p/jain-slee/source/browse/?repo=ss7&name=2.0.x 2.0.x]  || [http://code.google.com/p/jss7/source/browse/?name=2.0.x 2.0.x] ||
+|| [http://code.google.com/p/jain-slee/source/browse/?repo=ss7&name=master  master]  || [http://code.google.com/p/jss7/source/browse/?name=master master] ||
+
+== Tags ==
