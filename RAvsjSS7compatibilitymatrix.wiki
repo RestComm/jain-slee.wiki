@@ -13,3 +13,7 @@ This wiki gives brief of which version of SS7 SLEE RA's are using/depending on w
 || [http://code.google.com/p/jain-slee/source/browse/?repo=ss7&name=master  master]  || [http://code.google.com/p/jss7/source/browse/?name=master master] ||
 
 == Tags ==
+
+|| JSLEE SS7 RA Tag || jSS7 Stack Tag ||
+|| [http://code.google.com/p/jain-slee/source/list?repo=ss7&name=release-2.0.0.BETA3 release-2.0.0.BETA3]  || [http://code.google.com/p/jss7/source/browse/?name=release-2.0.0.BETA3 release-2.0.0.BETA3] ||
+|| [http://code.google.com/p/jain-slee/source/list?repo=ss7&name=release-2.0.0.BETA4 release-2.0.0.BETA4]  || [http://code.google.com/p/jss7/source/browse/?name=release-2.0.0.BETA4 release-2.0.0.BETA4] ||
